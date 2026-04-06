@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "hero_tech": {
+      "type": "custom-hero-tech"
+    },
+    "how_it_works_tech": {
+      "type": "custom-how-it-works-tech"
+    },
+    "live_system_flow": {
+      "type": "custom-live-system-flow"
+    }
+  },
+  "order": [
+    "hero_tech",
+    "how_it_works_tech",
+    "live_system_flow"
+  ]
+}

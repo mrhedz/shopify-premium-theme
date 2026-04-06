@@ -1,0 +1,91 @@
+<section class="section-tech live-flow">
+  <div class="tech-section-heading live-flow__heading">
+    <p class="tech-eyebrow">Live backend demo</p>
+    <h2 class="tech-section-title">Live System Flow</h2>
+    <p class="tech-section-subtitle">
+      Simulated event processing across Shopify, webhooks, queues and backend services
+    </p>
+  </div>
+
+  <div class="live-flow__panel">
+    <div class="live-flow__panel-top">
+      <div class="live-flow__dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="live-flow__status">
+        <span class="live-flow__status-pill is-live">LIVE</span>
+        <span class="live-flow__status-text">Queue monitor active</span>
+      </div>
+    </div>
+
+    <div class="live-flow__logs">
+      <div class="live-flow__log-row">
+        <span class="live-flow__time">14:21:05</span>
+        <span class="live-flow__tag tag-orders">ORDERS</span>
+        <span class="live-flow__message">New order created #1002</span>
+      </div>
+
+      <div class="live-flow__log-row">
+        <span class="live-flow__time">14:21:05</span>
+        <span class="live-flow__tag tag-shopify">SHOPIFY</span>
+        <span class="live-flow__message">Webhook received: orders/create</span>
+      </div>
+
+      <div class="live-flow__log-row">
+        <span class="live-flow__time">14:21:06</span>
+        <span class="live-flow__tag tag-queue">QUEUE</span>
+        <span class="live-flow__message">Job enqueued for processing</span>
+      </div>
+
+      <div class="live-flow__log-row">
+        <span class="live-flow__time">14:21:06</span>
+        <span class="live-flow__tag tag-jobs">JOBS</span>
+        <span class="live-flow__message">Worker picked job #6592</span>
+      </div>
+
+      <div class="live-flow__log-row">
+        <span class="live-flow__time">14:21:07</span>
+        <span class="live-flow__tag tag-db">DATABASE</span>
+        <span class="live-flow__message">Persisting payload into PostgreSQL</span>
+      </div>
+
+      <div class="live-flow__log-row">
+        <span class="live-flow__time">14:21:08</span>
+        <span class="live-flow__tag tag-api">API</span>
+        <span class="live-flow__message">Order processing completed successfully</span>
+      </div>
+    </div>
+
+    <div class="live-flow__footer">
+      <div class="live-flow__metric">
+        <strong>17</strong>
+        <span>current jobs</span>
+      </div>
+
+      <div class="live-flow__metric">
+        <strong>14ms</strong>
+        <span>avg processing</span>
+      </div>
+
+      <div class="live-flow__metric">
+        <strong>0</strong>
+        <span>errors</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Live System Flow",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Live System Flow"
+    }
+  ]
+}
+{% endschema %}
