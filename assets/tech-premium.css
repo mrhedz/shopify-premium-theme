@@ -2718,6 +2718,13 @@ cart-items .cart__warnings .button:hover,
   box-shadow: 0 12px 32px rgba(0, 212, 255, 0.18);
 }
 
+.cart-drawer .cart__checkout-button::before,
+.cart-drawer .cart__checkout-button::after,
+.cart-notification__links .button::before,
+.cart-notification__links .button::after {
+  content: none;
+}
+
 .cart-drawer .cart__checkout-button:hover,
 .cart-notification__links .button--primary:hover {
   box-shadow: var(--tech-glow-cyan);
@@ -2752,6 +2759,22 @@ cart-items .cart__warnings .button:hover,
 .cart-notification__links .button-label {
   border-color: rgba(255, 255, 255, 0.1);
   color: var(--tech-text-muted);
+}
+
+.cart-notification__links .button--secondary {
+  --color-button: 255, 255, 255;
+  --color-button-text: 6, 7, 12;
+  --alpha-button-background: 1;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.96);
+  color: rgb(6, 7, 12);
+  box-shadow: 0 10px 26px rgba(255, 255, 255, 0.14);
+}
+
+.cart-notification__links .button--secondary:hover {
+  color: rgb(6, 7, 12);
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgba(255, 255, 255, 0.2);
 }
 
 .cart-notification__links .button-label:hover {
