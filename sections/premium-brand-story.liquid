@@ -1,0 +1,97 @@
+<section class="premium-home premium-story">
+  <div class="premium-story__inner">
+    <div class="premium-story__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1400
+          | image_tag:
+            loading: 'lazy',
+            widths: '500, 750, 1000, 1400',
+            sizes: '(min-width: 990px) 44vw, 100vw',
+            alt: section.settings.image.alt
+        }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+
+    <div class="premium-story__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="premium-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="premium-title premium-title--sm">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="premium-copy">{{ section.settings.text }}</p>
+      {%- endif -%}
+
+      <ul class="premium-story__points">
+        {%- if section.settings.point_one != blank -%}
+          <li>{{ section.settings.point_one }}</li>
+        {%- endif -%}
+        {%- if section.settings.point_two != blank -%}
+          <li>{{ section.settings.point_two }}</li>
+        {%- endif -%}
+        {%- if section.settings.point_three != blank -%}
+          <li>{{ section.settings.point_three }}</li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Premium Brand Story",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Quiet quality"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A calmer way to shop considered essentials."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Every section is built around clarity: generous imagery, concise product details and purchasing paths that feel steady from first view to checkout."
+    },
+    {
+      "type": "text",
+      "id": "point_one",
+      "label": "Point 1",
+      "default": "Product-first storytelling with space for materials, fit and use."
+    },
+    {
+      "type": "text",
+      "id": "point_two",
+      "label": "Point 2",
+      "default": "Clean navigation and product cards designed for quick comparison."
+    },
+    {
+      "type": "text",
+      "id": "point_three",
+      "label": "Point 3",
+      "default": "Operational reliability translated into a smoother buyer experience."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Premium Brand Story"
+    }
+  ]
+}
+{% endschema %}

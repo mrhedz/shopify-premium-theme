@@ -37,7 +37,18 @@
 {%- endstyle -%}
 
 <div class="catalog-premium section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
-  {%- paginate collection.products by section.settings.products_per_page -%}
+  {%- if section.settings.catalog_reset_mode -%}
+    <div class="collection collection--empty page-width catalog-reset" id="product-grid" data-id="{{ section.id }}">
+      <div class="catalog-reset__content">
+        <p class="premium-eyebrow">Catalog refresh</p>
+        <h2 class="title title--primary">Curated products coming soon.</h2>
+        <p class="premium-copy">
+          The demo catalog is being cleared before the next premium assortment is published.
+        </p>
+      </div>
+    </div>
+  {%- else -%}
+    {%- paginate collection.products by section.settings.products_per_page -%}
     {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
     {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
       <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
@@ -223,7 +234,8 @@
         {%- endif -%}
       </div>
     </div>
-  {%- endpaginate -%}
+    {%- endpaginate -%}
+  {%- endif -%}
   {% if section.settings.image_shape == 'arch' %}
     {{ 'mask-arch.svg' | inline_asset_content }}
   {%- endif -%}
@@ -234,6 +246,13 @@
   "name": "t:sections.main-collection-product-grid.name",
   "class": "section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "catalog_reset_mode",
+      "label": "Temporarily hide catalog products",
+      "info": "Use while replacing demo products. Shows a neutral catalog message instead of product cards.",
+      "default": false
+    },
     {
       "type": "range",
       "id": "products_per_page",

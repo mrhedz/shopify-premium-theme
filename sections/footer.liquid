@@ -100,26 +100,6 @@
                           </li>
                         {%- endfor -%}
                       </ul>
-                      {%- if block.settings.menu.links.size < 4 -%}
-                        <div class="footer-demo-links" aria-hidden="true">
-                          <span class="footer-demo-links__label">Demo examples</span>
-                          <div class="footer-demo-links__items">
-                            {%- if block.settings.heading contains 'Quick' -%}
-                              <span>Architecture</span>
-                              <span>Event Flow</span>
-                              <span>Integrations</span>
-                            {%- elsif block.settings.heading contains 'Info' -%}
-                              <span>Webhook Logs</span>
-                              <span>Queue Status</span>
-                              <span>API Health</span>
-                            {%- else -%}
-                              <span>Case Study</span>
-                              <span>System Demo</span>
-                              <span>Support</span>
-                            {%- endif -%}
-                          </div>
-                        </div>
-                      {%- endif -%}
                     {%- endif -%}
                   {%- when 'brand_information' -%}
                     <div class="footer-block__brand-info">

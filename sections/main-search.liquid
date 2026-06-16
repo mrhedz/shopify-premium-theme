@@ -132,7 +132,9 @@
           </predictive-search>
         {%- endif -%}
       </div>
-      {%- if search.performed -%}
+      {%- if search.performed and section.settings.catalog_reset_mode -%}
+        <p role="status">Product search results are paused while the catalog is refreshed.</p>
+      {%- elsif search.performed -%}
         {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
           {%- if search.results_count > 0 -%}
             <p role="status">
@@ -145,7 +147,21 @@
         {%- endif -%}
       {%- endif -%}
     </div>
-    {%- if search.performed -%}
+    {%- if search.performed and section.settings.catalog_reset_mode -%}
+      <div
+        class="template-search__results collection collection--empty page-width catalog-reset"
+        id="product-grid"
+        data-id="{{ section.id }}"
+      >
+        <div class="catalog-reset__content">
+          <p class="premium-eyebrow">Catalog refresh</p>
+          <h2 class="title title--primary">Curated products coming soon.</h2>
+          <p class="premium-copy">
+            Demo product results are hidden while the storefront catalog is prepared for the next premium assortment.
+          </p>
+        </div>
+      </div>
+    {%- elsif search.performed -%}
       {%- if section.settings.enable_sorting
         and section.settings.filter_type == 'vertical'
         and search.filters != empty
@@ -339,6 +355,13 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "catalog_reset_mode",
+      "label": "Temporarily hide product search results",
+      "info": "Use while replacing demo products. Shows a neutral search message instead of product cards.",
+      "default": false
+    },
     {
       "type": "range",
       "id": "columns_desktop",

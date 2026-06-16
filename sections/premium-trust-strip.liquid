@@ -1,0 +1,71 @@
+<section class="premium-trust" aria-label="Store benefits">
+  <div class="premium-trust__inner">
+    {%- for block in section.blocks -%}
+      <div class="premium-trust__item" {{ block.shopify_attributes }}>
+        <strong>{{ block.settings.heading }}</strong>
+        <span>{{ block.settings.text }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Premium Trust Strip",
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Secure checkout"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Protected payment experience"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Premium Trust Strip",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "heading": "Secure checkout",
+            "text": "Protected payment experience"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "heading": "Accurate stock",
+            "text": "Clear availability before purchase"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "heading": "Fast updates",
+            "text": "Timely order progress signals"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "heading": "Reliable fulfillment",
+            "text": "A steadier path from cart to delivery"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

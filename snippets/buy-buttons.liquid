@@ -5,6 +5,7 @@
   - block: {Object} passing the block information.
   - product_form_id: {String} product form id.
   - section_id: {String} id of section to which this snippet belongs.
+  - show_retail_trust: {Boolean} shows buyer-facing trust signals near the CTA.
   - show_pickup_availability: {Boolean} for the pickup availability. If true the pickup availability is rendered, false - not rendered (optional).
 
   Usage:
@@ -99,6 +100,26 @@
         </div>
       {%- endform -%}
     </product-form>
+    {%- if show_retail_trust -%}
+      <div class="product-form__retail-trust" aria-label="Purchase support">
+        <div class="product-form__retail-trust-item">
+          <span aria-hidden="true"></span>
+          <p>Secure checkout</p>
+        </div>
+        <div class="product-form__retail-trust-item">
+          <span aria-hidden="true"></span>
+          <p>Accurate availability</p>
+        </div>
+        <div class="product-form__retail-trust-item">
+          <span aria-hidden="true"></span>
+          <p>Fast order updates</p>
+        </div>
+        <div class="product-form__retail-trust-item">
+          <span aria-hidden="true"></span>
+          <p>Easy support</p>
+        </div>
+      </div>
+    {%- endif -%}
   {%- else -%}
     <div class="product-form">
       <div class="product-form__buttons form">

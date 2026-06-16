@@ -22,8 +22,8 @@
         "footer-2": {
           "type": "text",
           "settings": {
-            "heading": "Our mission",
-            "subtext": "<p>Share contact information, store details, and brand content with your customers.<\/p>"
+            "heading": "Our promise",
+            "subtext": "<p>Considered essentials, clear availability, secure checkout and reliable order updates from cart to delivery.<\/p>"
           }
         }
       },
@@ -35,7 +35,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
+        "newsletter_heading": "Receive new arrivals and private edits",
         "show_social": true,
         "enable_country_selector": false,
         "enable_language_selector": false,
