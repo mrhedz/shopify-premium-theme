@@ -1,173 +1,66 @@
 {
   "sections": {
-    "premium_hero": {
-      "type": "premium-hero",
+    "onyx_hero": {
+      "type": "onyx-cinematic-hero",
+      "settings": {}
+    },
+    "onyx_collections": {
+      "type": "onyx-collection-cards",
+      "settings": {}
+    },
+    "onyx_manifesto": {
+      "type": "onyx-manifesto-strip",
+      "settings": {}
+    },
+    "onyx_campaign": {
+      "type": "onyx-campaign-block",
+      "settings": {}
+    },
+    "onyx_featured_object": {
+      "type": "onyx-featured-object",
+      "settings": {}
+    },
+    "onyx_product_grid": {
+      "type": "onyx-product-grid",
+      "settings": {}
+    },
+    "onyx_watches_focus": {
+      "type": "onyx-editorial-focus",
       "settings": {
-        "eyebrow": "Esenciales diarios",
-        "heading": "Piezas sobrias para moverte ligero.",
-        "subheading": "Una selección de prendas y accesorios pensados para ciudad, viaje y rutina diaria.",
-        "primary_label": "Ver catálogo",
-        "primary_link": "/collections/all",
-        "secondary_label": "View Watches",
-        "secondary_link": "/collections/watches",
-        "badge_title": "Primera edición",
-        "badge_text": "Líneas limpias · uso diario",
-        "meta_one_title": "Ciudad",
-        "meta_one_text": "Capas ligeras",
-        "meta_two_title": "Viaje",
-        "meta_two_text": "Piezas fáciles",
-        "meta_three_title": "Rutina",
-        "meta_three_text": "Neutros combinables"
+        "focus": "watches",
+        "eyebrow": "Watches",
+        "heading": "Precision under shadow.",
+        "copy": "Eclipse, Obsidian and Graphite pieces built around precision, reflection and mechanical depth."
       }
     },
-    "featured_products": {
-      "type": "premium-featured-products",
+    "onyx_jewelry_focus": {
+      "type": "onyx-editorial-focus",
       "settings": {
-        "collection": "all",
-        "eyebrow": "Primera edición",
-        "heading": "Esenciales para ciudad, viaje y rutina.",
-        "text": "Piezas sobrias, funcionales y fáciles de llevar todos los días.",
-        "products_to_show": 4,
-        "image_ratio": "portrait",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "standard",
-        "show_view_all": true,
-        "view_all_label": "Ver catálogo"
+        "focus": "jewelry",
+        "eyebrow": "Jewelry",
+        "heading": "Sculptural pieces. Zero nostalgia.",
+        "copy": "Rings, chains and bracelets shaped as modern objects with weight, restraint and edge."
       }
     },
-    "brand_story": {
-      "type": "premium-brand-story",
-      "settings": {
-        "eyebrow": "Ciudad y rutina",
-        "heading": "Para días que se mueven contigo.",
-        "text": "Piezas neutras, fáciles de combinar y pensadas para acompañar la rutina sin exceso.",
-        "point_one": "Colores neutros para combinar sin pensarlo demasiado.",
-        "point_two": "Formas limpias para oficina, calle y viaje.",
-        "point_three": "Piezas fáciles de usar, repetir y llevar."
-      }
+    "onyx_material_lab": {
+      "type": "onyx-material-lab",
+      "settings": {}
     },
-    "collection_entry": {
-      "type": "premium-collection-entry",
-      "blocks": {
-        "travel_ligero": {
-          "type": "collection",
-          "settings": {
-            "asset_image": "onyx-assets/editorial/editorial-watch-wrist.png",
-            "heading": "Watches",
-            "text": "Precision pieces built in graphite, chrome and shadow."
-          }
-        },
-        "routine_diaria": {
-          "type": "collection",
-          "settings": {
-            "asset_image": "onyx-assets/editorial/editorial-ring-bracelet-01.png",
-            "heading": "Jewelry",
-            "text": "Sculptural rings, chains and bracelets with a darker edge."
-          }
-        }
-      },
-      "block_order": [
-        "travel_ligero",
-        "routine_diaria"
-      ],
-      "settings": {
-        "eyebrow": "Ediciones de uso",
-        "heading": "Viaje ligero y rutina diaria.",
-        "text": "Dos formas de leer la primera edición: piezas para moverte con orden y básicos fáciles de usar todos los días."
-      }
-    },
-    "trust_strip": {
-      "type": "premium-trust-strip",
-      "blocks": {
-        "trust_secure": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Envío cuidado",
-            "text": "Preparado con atención en cada pedido."
-          }
-        },
-        "trust_stock": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Cambios sencillos",
-            "text": "Opciones claras para compras elegibles."
-          }
-        },
-        "trust_updates": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Pagos seguros",
-            "text": "Métodos protegidos y confiables."
-          }
-        },
-        "trust_fulfillment": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Selección curada",
-            "text": "Piezas pensadas para durar más de una temporada."
-          }
-        }
-      },
-      "block_order": [
-        "trust_secure",
-        "trust_stock",
-        "trust_updates",
-        "trust_fulfillment"
-      ]
-    },
-    "commerce_benefits": {
-      "type": "premium-commerce-benefits",
-      "blocks": {
-        "benefit_availability": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Diseño sobrio",
-            "text": "Siluetas limpias que funcionan dentro y fuera de la rutina."
-          }
-        },
-        "benefit_confidence": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Uso diario",
-            "text": "Piezas cómodas para moverte entre trabajo, ciudad y descanso."
-          }
-        },
-        "benefit_updates": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Selección consciente",
-            "text": "Menos piezas, mejor elegidas y fáciles de combinar."
-          }
-        },
-        "benefit_stock": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Detalles funcionales",
-            "text": "Acabados simples, materiales agradables y estructura útil."
-          }
-        }
-      },
-      "settings": {
-        "eyebrow": "Onyx & Co.",
-        "heading": "Menos ruido. Más intención en cada pieza.",
-        "text": "Una selección sobria de esenciales para acompañar la rutina: formas limpias, colores fáciles de combinar y detalles pensados para usarse todos los días."
-      },
-      "block_order": [
-        "benefit_availability",
-        "benefit_confidence",
-        "benefit_updates",
-        "benefit_stock"
-      ]
+    "onyx_trust": {
+      "type": "onyx-trust-strip",
+      "settings": {}
     }
   },
   "order": [
-    "premium_hero",
-    "featured_products",
-    "brand_story",
-    "collection_entry",
-    "trust_strip",
-    "commerce_benefits"
+    "onyx_hero",
+    "onyx_collections",
+    "onyx_manifesto",
+    "onyx_campaign",
+    "onyx_featured_object",
+    "onyx_product_grid",
+    "onyx_watches_focus",
+    "onyx_jewelry_focus",
+    "onyx_material_lab",
+    "onyx_trust"
   ]
 }

@@ -1,0 +1,27 @@
+{%- liquid
+  assign card_href = href | default: routes.all_products_collection_url
+  assign card_badge = badge | default: category
+  assign card_price = price | default: '$280 USD'
+-%}
+
+<article class="onyx-product-card">
+  <a href="{{ card_href }}" class="onyx-product-card__media" aria-label="{{ title | escape }}">
+    <span class="onyx-product-card__badge">{{ card_badge }}</span>
+    <img
+      src="{{ image | asset_url }}"
+      alt="{{ title | escape }}"
+      width="900"
+      height="900"
+      loading="{{ loading | default: 'lazy' }}"
+    >
+  </a>
+  <div class="onyx-product-card__content">
+    <p class="onyx-product-card__category">{{ category }}</p>
+    <h3>{{ title }}</h3>
+    <p>{{ copy }}</p>
+    <div class="onyx-product-card__meta">
+      <span>{{ card_price }}</span>
+      <a href="{{ card_href }}">View Object</a>
+    </div>
+  </div>
+</article>

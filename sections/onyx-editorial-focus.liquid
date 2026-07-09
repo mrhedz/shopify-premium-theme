@@ -1,0 +1,81 @@
+{%- liquid
+  assign is_jewelry = false
+  if section.settings.focus == 'jewelry'
+    assign is_jewelry = true
+  endif
+-%}
+
+<section class="onyx-section onyx-editorial-focus{% if is_jewelry %} onyx-editorial-focus--reverse{% endif %}" aria-label="{{ section.settings.heading | escape }}">
+  <div class="onyx-editorial-focus__media">
+    {%- if is_jewelry -%}
+      <img src="{{ 'onyx-assets/editorial/editorial-ring-bracelet-01.png' | asset_url }}" alt="Onyx rings and bracelet editorial" width="1400" height="1200" loading="lazy">
+    {%- else -%}
+      <img src="{{ 'onyx-assets/editorial/editorial-watch-wrist.png' | asset_url }}" alt="Onyx watch on wrist editorial" width="1400" height="1200" loading="lazy">
+    {%- endif -%}
+  </div>
+
+  <div class="onyx-editorial-focus__copy">
+    <p class="onyx-eyebrow">{{ section.settings.eyebrow }}</p>
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.copy }}</p>
+
+    <div class="onyx-mini-products">
+      {%- if is_jewelry -%}
+        {% render 'onyx-product-card', title: 'Onyx Signet Ring', category: 'Ring', badge: 'Icon', price: '$240 USD', href: '/products/onyx-signet-ring', image: 'onyx-assets/products/07-onyx-signet-ring.png', copy: 'Polished black onyx in a sculptural dark metal setting.' %}
+        {% render 'onyx-product-card', title: 'Blackline Chain', category: 'Necklace', badge: 'Jewelry', price: '$220 USD', href: '/products/blackline-chain', image: 'onyx-assets/products/09-blackline-chain.png', copy: 'Dark graphite chain with weight, clarity and presence.' %}
+        {% render 'onyx-product-card', title: 'Steel Cuff Bracelet', category: 'Bracelet', badge: 'Jewelry', price: '$210 USD', href: '/products/steel-cuff-bracelet', image: 'onyx-assets/products/11-steel-cuff-bracelet.png', copy: 'Open stainless steel cuff with sculptural chrome reflections.' %}
+      {%- else -%}
+        {% render 'onyx-product-card', title: 'Eclipse Chronograph', category: 'Watch', badge: 'Hero', price: '$680 USD', href: '/products/eclipse-chronograph', image: 'onyx-assets/products/01-eclipse-chronograph.png', copy: 'Matte black chronograph shaped by chrome detail and precision.' %}
+        {% render 'onyx-product-card', title: 'Obsidian Automatic', category: 'Watch', badge: 'Watch', price: '$620 USD', href: '/products/obsidian-automatic', image: 'onyx-assets/products/02-obsidian-automatic.png', copy: 'Dark graphite automatic watch with a smoky metallic presence.' %}
+        {% render 'onyx-product-card', title: 'Graphite Skeleton', category: 'Watch', badge: 'Statement', price: '$660 USD', href: '/products/graphite-skeleton', image: 'onyx-assets/products/05-graphite-skeleton.png', copy: 'Visible movement, graphite depth and mechanical visual tension.' %}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Onyx editorial focus",
+  "settings": [
+    {
+      "type": "select",
+      "id": "focus",
+      "label": "Focus",
+      "default": "watches",
+      "options": [
+        {
+          "value": "watches",
+          "label": "Watches"
+        },
+        {
+          "value": "jewelry",
+          "label": "Jewelry"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Watches"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Precision under shadow."
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Copy",
+      "default": "Dark watches built around precision, reflection and mechanical depth."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Onyx editorial focus"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,35 @@
+<section class="onyx-section onyx-product-grid-section" aria-label="Onyx product grid">
+  <div class="onyx-section__header onyx-section__header--split">
+    <div>
+      <p class="onyx-eyebrow">The catalog</p>
+      <h2>12 objects. No nostalgia.</h2>
+    </div>
+    <p class="onyx-copy">A demo catalog prepared for Shopify screenshots with watches, rings, necklaces and bracelets.</p>
+  </div>
+
+  <div class="onyx-product-grid">
+    {% render 'onyx-product-card', title: 'Eclipse Chronograph', category: 'Watch', badge: 'New', price: '$680 USD', href: '/products/eclipse-chronograph', image: 'onyx-assets/products/01-eclipse-chronograph.png', copy: 'Matte black chronograph shaped by chrome detail and precision.', loading: 'eager' %}
+    {% render 'onyx-product-card', title: 'Obsidian Automatic', category: 'Watch', badge: 'Watch', price: '$620 USD', href: '/products/obsidian-automatic', image: 'onyx-assets/products/02-obsidian-automatic.png', copy: 'Dark graphite automatic watch with a smoky metallic presence.' %}
+    {% render 'onyx-product-card', title: 'Chrome Meridian', category: 'Watch', badge: 'Watch', price: '$540 USD', href: '/products/chrome-meridian', image: 'onyx-assets/products/03-chrome-meridian.png', copy: 'Polished stainless steel, cold highlights and a clean modern dial.' %}
+    {% render 'onyx-product-card', title: 'Nightform Watch', category: 'Watch', badge: 'Watch', price: '$340 USD', href: '/products/nightform-watch', image: 'onyx-assets/products/04-nightform-watch.png', copy: 'Minimal black leather watch with sharp contrast and quiet force.' %}
+    {% render 'onyx-product-card', title: 'Graphite Skeleton', category: 'Watch', badge: 'Statement', price: '$660 USD', href: '/products/graphite-skeleton', image: 'onyx-assets/products/05-graphite-skeleton.png', copy: 'Visible movement, graphite depth and mechanical visual tension.' %}
+    {% render 'onyx-product-card', title: 'Alloy Square', category: 'Watch', badge: 'Watch', price: '$420 USD', href: '/products/alloy-square', image: 'onyx-assets/products/06-alloy-square.png', copy: 'Architectural square silhouette in dark steel and black glass.' %}
+    {% render 'onyx-product-card', title: 'Onyx Signet Ring', category: 'Ring', badge: 'Jewelry', price: '$240 USD', href: '/products/onyx-signet-ring', image: 'onyx-assets/products/07-onyx-signet-ring.png', copy: 'Polished black onyx in a sculptural dark metal setting.' %}
+    {% render 'onyx-product-card', title: 'Chrome Band Ring', category: 'Ring', badge: 'Jewelry', price: '$130 USD', href: '/products/chrome-band-ring', image: 'onyx-assets/products/08-chrome-band-ring.png', copy: 'Mirror-polished chrome band with a bold minimal profile.' %}
+    {% render 'onyx-product-card', title: 'Blackline Chain', category: 'Necklace', badge: 'Jewelry', price: '$220 USD', href: '/products/blackline-chain', image: 'onyx-assets/products/09-blackline-chain.png', copy: 'Dark graphite chain with weight, clarity and presence.' %}
+    {% render 'onyx-product-card', title: 'Axis Pendant', category: 'Necklace', badge: 'Jewelry', price: '$180 USD', href: '/products/axis-pendant', image: 'onyx-assets/products/10-axis-pendant.png', copy: 'Geometric black and silver pendant with architectural restraint.' %}
+    {% render 'onyx-product-card', title: 'Steel Cuff Bracelet', category: 'Bracelet', badge: 'Jewelry', price: '$210 USD', href: '/products/steel-cuff-bracelet', image: 'onyx-assets/products/11-steel-cuff-bracelet.png', copy: 'Open stainless steel cuff with sculptural chrome reflections.' %}
+    {% render 'onyx-product-card', title: 'Shadow Link Bracelet', category: 'Bracelet', badge: 'Statement', price: '$290 USD', href: '/products/shadow-link-bracelet', image: 'onyx-assets/products/12-shadow-link-bracelet.png', copy: 'Robust graphite links made for a darker modern uniform.' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Onyx product grid",
+  "presets": [
+    {
+      "name": "Onyx product grid"
+    }
+  ]
+}
+{% endschema %}

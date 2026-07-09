@@ -1,0 +1,64 @@
+<section class="onyx-section onyx-hero" aria-label="Onyx & Co. hero">
+  <div class="onyx-hero__bg">
+    <img
+      src="{{ 'onyx-assets/backgrounds/bg-hero-main.png' | asset_url }}"
+      alt=""
+      width="1800"
+      height="1200"
+      loading="eager"
+    >
+  </div>
+
+  <div class="onyx-hero__inner">
+    <div class="onyx-hero__copy">
+      <p class="onyx-eyebrow">Black Chrome Series</p>
+      <p class="onyx-hero__brand">Onyx & Co.</p>
+      <h1>Objects of Presence</h1>
+      <p class="onyx-hero__lede">Modern jewelry and watches shaped by shadow, chrome and precision.</p>
+      <div class="onyx-hero__actions">
+        <a href="/collections/all" class="onyx-button">Explore Collection</a>
+        <a href="/collections/watches" class="onyx-button onyx-button--ghost">View Watches</a>
+      </div>
+      <dl class="onyx-hero__stats">
+        <div>
+          <dt>12 Objects</dt>
+          <dd>Curated demo catalog</dd>
+        </div>
+        <div>
+          <dt>Watches & Jewelry</dt>
+          <dd>Built in black chrome</dd>
+        </div>
+        <div>
+          <dt>Modern Precision</dt>
+          <dd>Presence over ornament</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="onyx-hero__object">
+      <span class="onyx-hero__halo" aria-hidden="true"></span>
+      <img
+        src="{{ 'onyx-assets/products/01-eclipse-chronograph.png' | asset_url }}"
+        alt="Eclipse Chronograph watch by Onyx & Co."
+        width="1200"
+        height="1200"
+        loading="eager"
+      >
+      <div class="onyx-hero__badge">
+        <span>Eclipse Chronograph</span>
+        <strong>Matte black. Chrome detail.</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Onyx cinematic hero",
+  "presets": [
+    {
+      "name": "Onyx cinematic hero"
+    }
+  ]
+}
+{% endschema %}

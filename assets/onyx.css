@@ -381,3 +381,889 @@ summary:focus-visible {
     grid-template-columns: 1fr !important;
   }
 }
+
+.onyx-section {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  color: var(--onyx-chrome);
+}
+
+.onyx-section__header {
+  display: grid;
+  gap: 1.4rem;
+  width: var(--onyx-width);
+  max-width: 84rem;
+  margin: 0 auto 4rem;
+}
+
+.onyx-section__header--split {
+  grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.58fr);
+  align-items: end;
+  max-width: none;
+}
+
+.onyx-section__header h2,
+.onyx-campaign__copy h2,
+.onyx-featured-object__copy h2,
+.onyx-editorial-focus__copy h2,
+.onyx-material-lab__copy h2 {
+  margin: 0;
+  color: var(--onyx-chrome);
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 6.2rem;
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.onyx-hero {
+  min-height: calc(100svh - 8rem);
+  background: var(--onyx-black);
+}
+
+.onyx-hero__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.onyx-hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.74;
+  filter: saturate(1.05) contrast(1.04);
+}
+
+.onyx-hero__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 5, 0.94), rgba(5, 5, 5, 0.48) 48%, rgba(5, 5, 5, 0.9)),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.18), #050505 96%);
+}
+
+.onyx-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 4.8rem;
+  align-items: center;
+  width: var(--onyx-width);
+  min-height: calc(100svh - 8rem);
+  margin: 0 auto;
+  padding: 5.6rem 0;
+}
+
+.onyx-hero__copy {
+  display: grid;
+  gap: 1.8rem;
+  align-content: center;
+}
+
+.onyx-hero__brand {
+  margin: 0;
+  color: rgba(244, 246, 248, 0.72);
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.onyx-hero h1 {
+  max-width: 8.5ch;
+  margin: 0;
+  color: #ffffff;
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 9rem;
+  font-weight: 700;
+  line-height: 0.88;
+}
+
+.onyx-hero__lede {
+  max-width: 56rem;
+  margin: 0;
+  color: rgba(244, 246, 248, 0.78);
+  font-size: 2rem;
+  line-height: 1.55;
+}
+
+.onyx-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+}
+
+.onyx-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.4rem 0 0;
+}
+
+.onyx-hero__stats div {
+  min-width: 0;
+  padding: 1.4rem;
+  border: 1px solid var(--onyx-line);
+  border-radius: var(--onyx-radius);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.onyx-hero__stats dt {
+  color: var(--onyx-chrome);
+  font-size: 1.28rem;
+  font-weight: 800;
+}
+
+.onyx-hero__stats dd {
+  margin: 0.45rem 0 0;
+  color: rgba(215, 220, 226, 0.6);
+  font-size: 1.14rem;
+  line-height: 1.35;
+}
+
+.onyx-hero__object {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 58rem;
+}
+
+.onyx-hero__object img {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 68rem);
+  height: auto;
+  filter: drop-shadow(0 4rem 8rem rgba(0, 0, 0, 0.76));
+}
+
+.onyx-hero__halo {
+  position: absolute;
+  z-index: 1;
+  width: 72%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(244, 246, 248, 0.18);
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent),
+    linear-gradient(180deg, rgba(143, 183, 255, 0.08), transparent);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 8rem rgba(143, 183, 255, 0.12);
+  transform: rotate(-18deg) scaleY(0.44);
+}
+
+.onyx-hero__badge {
+  position: absolute;
+  right: 0;
+  bottom: 10%;
+  z-index: 3;
+  display: grid;
+  gap: 0.4rem;
+  max-width: 24rem;
+  padding: 1.4rem;
+  border: 1px solid var(--onyx-line);
+  border-radius: var(--onyx-radius);
+  background: rgba(5, 5, 5, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.onyx-hero__badge span {
+  color: var(--onyx-accent);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.onyx-hero__badge strong {
+  color: var(--onyx-chrome);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.onyx-collection-impact {
+  padding: 9rem 0;
+  background:
+    radial-gradient(circle at 100% 20%, rgba(143, 183, 255, 0.1), transparent 38rem),
+    #050505;
+}
+
+.onyx-collection-impact__grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  grid-auto-rows: minmax(26rem, auto);
+  gap: 1.2rem;
+  width: var(--onyx-width);
+  margin: 0 auto;
+}
+
+.onyx-collection-tile {
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: 30rem;
+  padding: 2.2rem;
+  overflow: hidden;
+  border: 1px solid var(--onyx-line);
+  border-radius: var(--onyx-radius);
+  color: var(--onyx-chrome);
+  text-decoration: none;
+  background: var(--onyx-graphite);
+}
+
+.onyx-collection-tile--large {
+  grid-row: span 2;
+  min-height: 61.2rem;
+}
+
+.onyx-collection-tile__bg,
+.onyx-collection-tile__object {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 360ms ease, opacity 360ms ease;
+}
+
+.onyx-collection-tile__bg {
+  opacity: 0.7;
+}
+
+.onyx-collection-tile__object {
+  inset: auto 0 5% auto;
+  z-index: 1;
+  width: 64%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2.8rem 4.8rem rgba(0, 0, 0, 0.64));
+}
+
+.onyx-collection-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.12), rgba(5, 5, 5, 0.84));
+}
+
+.onyx-collection-tile span,
+.onyx-collection-tile strong,
+.onyx-collection-tile em {
+  position: relative;
+  z-index: 3;
+}
+
+.onyx-collection-tile span {
+  margin-bottom: 0.8rem;
+  color: var(--onyx-accent);
+  font-size: 1.1rem;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.onyx-collection-tile strong {
+  max-width: 34rem;
+  color: var(--onyx-chrome);
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 2.7rem;
+  line-height: 1.02;
+}
+
+.onyx-collection-tile em {
+  width: fit-content;
+  margin-top: 1.6rem;
+  color: rgba(244, 246, 248, 0.78);
+  font-size: 1.2rem;
+  font-style: normal;
+  font-weight: 800;
+  border-bottom: 1px solid currentColor;
+}
+
+.onyx-collection-tile:hover .onyx-collection-tile__bg,
+.onyx-collection-tile:hover .onyx-collection-tile__object {
+  transform: scale(1.03);
+}
+
+.onyx-manifesto {
+  overflow: hidden;
+  border-block: 1px solid var(--onyx-line);
+  background: linear-gradient(90deg, #08090d, #151821, #08090d);
+}
+
+.onyx-manifesto div {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  animation: onyx-marquee 24s linear infinite;
+}
+
+.onyx-manifesto span {
+  display: inline-flex;
+  padding: 2.2rem 4rem;
+  color: var(--onyx-chrome);
+  font-family: "Space Grotesk", Inter, sans-serif;
+  font-size: 4.8rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@keyframes onyx-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.onyx-campaign {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(32rem, 0.9fr);
+  gap: 0;
+  min-height: 72rem;
+  background: #07080b;
+}
+
+.onyx-campaign__media {
+  min-height: 72rem;
+}
+
+.onyx-campaign__media img,
+.onyx-material-lab__media img,
+.onyx-editorial-focus__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.onyx-campaign__copy {
+  display: grid;
+  align-content: center;
+  gap: 1.8rem;
+  padding: 7rem;
+  border-left: 1px solid var(--onyx-line);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02)),
+    #08090d;
+}
+
+.onyx-campaign__copy p:not(.onyx-eyebrow),
+.onyx-featured-object__copy p,
+.onyx-editorial-focus__copy > p:not(.onyx-eyebrow),
+.onyx-material-lab__copy p {
+  max-width: 54rem;
+  margin: 0;
+  color: rgba(215, 220, 226, 0.72);
+  font-size: 1.85rem;
+  line-height: 1.62;
+}
+
+.onyx-featured-object {
+  min-height: 78rem;
+  background: #050505;
+}
+
+.onyx-featured-object__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.onyx-featured-object__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.52;
+}
+
+.onyx-featured-object__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #050505 8%, rgba(5, 5, 5, 0.42), #050505 92%);
+}
+
+.onyx-featured-object__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+  gap: 4rem;
+  align-items: center;
+  width: var(--onyx-width);
+  min-height: 78rem;
+  margin: 0 auto;
+}
+
+.onyx-featured-object__copy {
+  display: grid;
+  gap: 1.8rem;
+  padding: 3rem;
+  border: 1px solid var(--onyx-line);
+  border-radius: var(--onyx-radius);
+  background: rgba(5, 5, 5, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.onyx-featured-object__copy ul {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.onyx-featured-object__copy li {
+  color: rgba(244, 246, 248, 0.8);
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.onyx-featured-object__copy li::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.8rem;
+  border: 1px solid var(--onyx-accent);
+  border-radius: 50%;
+}
+
+.onyx-featured-object__media {
+  display: grid;
+  place-items: center;
+}
+
+.onyx-featured-object__media img {
+  width: min(100%, 72rem);
+  filter: drop-shadow(0 5rem 8rem rgba(0, 0, 0, 0.78));
+}
+
+.onyx-product-grid-section {
+  padding: 9rem 0;
+  background:
+    linear-gradient(180deg, #050505, #101116 42%, #050505),
+    var(--onyx-black);
+}
+
+.onyx-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+  width: var(--onyx-width);
+  margin: 0 auto;
+}
+
+.onyx-product-card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--onyx-line);
+  border-radius: var(--onyx-radius);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.018)),
+    var(--onyx-graphite);
+  transition:
+    transform var(--onyx-transition),
+    border-color var(--onyx-transition),
+    box-shadow var(--onyx-transition);
+}
+
+.onyx-product-card:hover {
+  transform: translateY(-0.25rem);
+  border-color: rgba(143, 183, 255, 0.38);
+  box-shadow: 0 2.4rem 7rem rgba(0, 0, 0, 0.32);
+}
+
+.onyx-product-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 28rem;
+  overflow: hidden;
+  color: var(--onyx-chrome);
+  text-decoration: none;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(143, 183, 255, 0.12), transparent 34%),
+    #08090d;
+}
+
+.onyx-product-card__media img {
+  width: min(82%, 26rem);
+  height: auto;
+  transition: transform 320ms ease;
+  filter: drop-shadow(0 2rem 4rem rgba(0, 0, 0, 0.6));
+}
+
+.onyx-product-card:hover .onyx-product-card__media img {
+  transform: scale(1.03);
+}
+
+.onyx-product-card__badge {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  z-index: 2;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--onyx-line);
+  border-radius: 999px;
+  background: rgba(5, 5, 5, 0.7);
+  color: var(--onyx-chrome);
+  font-size: 1rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.onyx-product-card__content {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.5rem;
+}
+
+.onyx-product-card__category {
+  margin: 0;
+  color: var(--onyx-accent);
+  font-size: 1rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.onyx-product-card h3 {
+  margin: 0;
+  color: var(--onyx-chrome);
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.onyx-product-card p:not(.onyx-product-card__category) {
+  margin: 0;
+  color: rgba(215, 220, 226, 0.64);
+  font-size: 1.26rem;
+  line-height: 1.45;
+}
+
+.onyx-product-card__meta {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+  color: var(--onyx-chrome);
+  font-size: 1.22rem;
+  font-weight: 800;
+}
+
+.onyx-product-card__meta a {
+  color: rgba(244, 246, 248, 0.72);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(244, 246, 248, 0.36);
+}
+
+.onyx-editorial-focus {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  min-height: 76rem;
+  background: #07080b;
+}
+
+.onyx-editorial-focus--reverse {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+
+.onyx-editorial-focus--reverse .onyx-editorial-focus__media {
+  order: 2;
+}
+
+.onyx-editorial-focus__media {
+  min-height: 76rem;
+}
+
+.onyx-editorial-focus__copy {
+  display: grid;
+  align-content: center;
+  gap: 1.6rem;
+  padding: 7rem;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(143, 183, 255, 0.1), transparent 28rem),
+    #08090d;
+}
+
+.onyx-mini-products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.onyx-mini-products .onyx-product-card__media {
+  min-height: 18rem;
+}
+
+.onyx-mini-products .onyx-product-card__media img {
+  width: min(78%, 16rem);
+}
+
+.onyx-mini-products .onyx-product-card p:not(.onyx-product-card__category) {
+  display: none;
+}
+
+.onyx-mini-products .onyx-product-card__meta {
+  font-size: 1.08rem;
+}
+
+.onyx-material-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(30rem, 0.9fr);
+  align-items: stretch;
+  min-height: 62rem;
+  background: #050505;
+}
+
+.onyx-material-lab__media {
+  min-height: 62rem;
+}
+
+.onyx-material-lab__copy {
+  display: grid;
+  align-content: center;
+  gap: 1.8rem;
+  padding: 7rem;
+  border-left: 1px solid var(--onyx-line);
+  background: linear-gradient(180deg, #101116, #050505);
+}
+
+.onyx-material-lab__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.onyx-material-lab__badges span {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--onyx-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(244, 246, 248, 0.82);
+  font-size: 1.1rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.onyx-trust-strip {
+  padding: 2rem 0;
+  border-top: 1px solid var(--onyx-line);
+  border-bottom: 1px solid var(--onyx-line);
+  background: #090a0e;
+}
+
+.onyx-trust-strip div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  width: var(--onyx-width);
+  margin: 0 auto;
+}
+
+.onyx-trust-strip span {
+  display: grid;
+  min-height: 8.8rem;
+  place-items: center;
+  padding: 1.4rem;
+  border: 1px solid var(--onyx-line);
+  border-radius: var(--onyx-radius);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--onyx-chrome);
+  font-size: 1.2rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 1199px) {
+  .onyx-hero h1 {
+    font-size: 7.2rem;
+  }
+
+  .onyx-section__header h2,
+  .onyx-campaign__copy h2,
+  .onyx-featured-object__copy h2,
+  .onyx-editorial-focus__copy h2,
+  .onyx-material-lab__copy h2 {
+    font-size: 5rem;
+  }
+
+  .onyx-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .onyx-mini-products {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .onyx-hero__inner,
+  .onyx-featured-object__inner,
+  .onyx-section__header--split,
+  .onyx-campaign,
+  .onyx-editorial-focus,
+  .onyx-editorial-focus--reverse,
+  .onyx-material-lab {
+    grid-template-columns: 1fr;
+  }
+
+  .onyx-hero__inner {
+    min-height: auto;
+    padding: 5rem 0 3rem;
+  }
+
+  .onyx-hero__object,
+  .onyx-campaign__media,
+  .onyx-editorial-focus__media,
+  .onyx-material-lab__media {
+    min-height: 46rem;
+  }
+
+  .onyx-hero__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .onyx-collection-impact__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .onyx-collection-tile--large {
+    min-height: 42rem;
+  }
+
+  .onyx-campaign__copy,
+  .onyx-editorial-focus__copy,
+  .onyx-material-lab__copy {
+    padding: 4rem;
+    border-left: 0;
+    border-top: 1px solid var(--onyx-line);
+  }
+
+  .onyx-editorial-focus--reverse .onyx-editorial-focus__media {
+    order: 0;
+  }
+
+  .onyx-featured-object__inner {
+    min-height: auto;
+    padding: 5rem 0;
+  }
+
+  .onyx-featured-object__media {
+    order: -1;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .onyx-section__header {
+    margin-bottom: 2.8rem;
+  }
+
+  .onyx-section__header h2,
+  .onyx-campaign__copy h2,
+  .onyx-featured-object__copy h2,
+  .onyx-editorial-focus__copy h2,
+  .onyx-material-lab__copy h2 {
+    font-size: 3.8rem;
+    line-height: 1;
+  }
+
+  .onyx-hero {
+    min-height: auto;
+  }
+
+  .onyx-hero h1 {
+    font-size: 5rem;
+    line-height: 0.94;
+  }
+
+  .onyx-hero__lede {
+    font-size: 1.65rem;
+  }
+
+  .onyx-hero__object {
+    min-height: 38rem;
+  }
+
+  .onyx-hero__object img {
+    width: min(96%, 42rem);
+  }
+
+  .onyx-hero__badge {
+    right: 1rem;
+    bottom: 1rem;
+    max-width: 20rem;
+  }
+
+  .onyx-collection-impact,
+  .onyx-product-grid-section {
+    padding: 5.6rem 0;
+  }
+
+  .onyx-collection-tile {
+    min-height: 30rem;
+    padding: 1.6rem;
+  }
+
+  .onyx-collection-tile strong {
+    font-size: 2.25rem;
+  }
+
+  .onyx-manifesto span {
+    padding: 1.6rem 2rem;
+    font-size: 3.2rem;
+  }
+
+  .onyx-campaign__media,
+  .onyx-editorial-focus__media,
+  .onyx-material-lab__media {
+    min-height: 34rem;
+  }
+
+  .onyx-campaign__copy,
+  .onyx-editorial-focus__copy,
+  .onyx-material-lab__copy,
+  .onyx-featured-object__copy {
+    padding: 2.2rem;
+  }
+
+  .onyx-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .onyx-product-card__media {
+    min-height: 24rem;
+  }
+
+  .onyx-product-card__meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .onyx-trust-strip div {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .onyx-trust-strip span {
+    min-height: 7.2rem;
+    font-size: 1.05rem;
+  }
+}
