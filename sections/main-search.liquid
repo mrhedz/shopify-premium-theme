@@ -43,12 +43,6 @@
   }
 </style>
 
-{%- liquid
-  assign sort_by = search.sort_by | default: search.default_sort_by
-  assign terms = search.terms | escape
-  assign search_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
--%}
-
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -133,7 +127,7 @@
         {%- endif -%}
       </div>
       {%- if search.performed and section.settings.catalog_reset_mode -%}
-        <p role="status">Product search results are paused while the catalog is refreshed.</p>
+        <p role="status">La búsqueda estará disponible conforme se agregue la nueva selección.</p>
       {%- elsif search.performed -%}
         {%- unless section.settings.enable_filtering or section.settings.enable_sorting -%}
           {%- if search.results_count > 0 -%}
@@ -154,11 +148,14 @@
         data-id="{{ section.id }}"
       >
         <div class="catalog-reset__content">
-          <p class="premium-eyebrow">Catalog refresh</p>
-          <h2 class="title title--primary">Curated products coming soon.</h2>
+          <p class="premium-eyebrow">Buscar</p>
+          <h2 class="title title--primary">No encontramos resultados.</h2>
           <p class="premium-copy">
-            Demo product results are hidden while the storefront catalog is prepared for the next premium assortment.
+            Prueba con otra palabra o vuelve pronto para descubrir los próximos lanzamientos de AUREL.
           </p>
+          <div class="premium-empty-state__actions">
+            <a href="{{ routes.root_url }}" class="premium-button premium-button--secondary">Volver al inicio</a>
+          </div>
         </div>
       </div>
     {%- elsif search.performed -%}
@@ -188,7 +185,7 @@
                           selected="selected"
                         {% endif %}
                       >
-                        {{ option.name | escape }}
+                        {% render 'sort-option-label', option: option %}
                       </option>
                     {%- endfor -%}
                   </select>
@@ -199,7 +196,7 @@
               </div>
             </div>
 
-            <div class="product-count-vertical light" role="status">
+            <div class="product-count-vertical light{% if search.products_count == 0 %} product-count--empty{% endif %}" role="status">
               <h2 class="product-count__text text-body">
                 <span id="ProductCountDesktop">
                   {%- if search.results_count -%}
@@ -243,22 +240,22 @@
           {%- endif -%}
         {%- endif -%}
         <div class="product-grid-container" id="ProductGridContainer">
-          {%- if search.results.size == 0 and search.filters != empty -%}
+          {%- if search.results.size == 0 -%}
             <div
               class="template-search__results collection collection--empty{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
               id="product-grid"
               data-id="{{ section.id }}"
             >
               <div class="loading-overlay gradient"></div>
-              <div class="title-wrapper center">
-                <h2 class="title title--primary">
-                  {{ 'sections.collection_template.empty' | t -}}
-                  <br>
-                  {{
-                    'sections.collection_template.use_fewer_filters_html'
-                    | t: link: search_url, class: 'underlined-link link'
-                  }}
-                </h2>
+              <div class="catalog-reset__content">
+                <p class="premium-eyebrow">Buscar</p>
+                <h2 class="title title--primary">No encontramos resultados.</h2>
+                <p class="premium-copy">
+                  Prueba con otra palabra o vuelve pronto para descubrir los próximos lanzamientos de AUREL.
+                </p>
+                <div class="premium-empty-state__actions">
+                  <a href="{{ routes.root_url }}" class="premium-button premium-button--secondary">Volver al inicio</a>
+                </div>
               </div>
             </div>
           {%- else -%}
@@ -287,7 +284,6 @@
                   >
                     {%- case item.object_type -%}
                       {%- when 'product' -%}
-                        {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
                         {% render 'card-product',
                           card_product: item,
                           media_aspect_ratio: section.settings.image_ratio,
@@ -358,8 +354,8 @@
     {
       "type": "checkbox",
       "id": "catalog_reset_mode",
-      "label": "Temporarily hide product search results",
-      "info": "Use while replacing demo products. Shows a neutral search message instead of product cards.",
+      "label": "Ocultar temporalmente resultados de productos",
+      "info": "Modo de espera opcional. Déjalo apagado para mostrar resultados de productos automáticamente.",
       "default": false
     },
     {

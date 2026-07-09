@@ -1,4 +1,4 @@
-<section class="premium-home premium-benefits">
+<section id="filosofia-aurel" class="premium-home premium-benefits">
   <div class="premium-benefits__inner">
     <div class="premium-section__header premium-section__header--center">
       {%- if section.settings.eyebrow != blank -%}
@@ -10,6 +10,33 @@
       {%- if section.settings.text != blank -%}
         <p class="premium-copy">{{ section.settings.text }}</p>
       {%- endif -%}
+    </div>
+
+    <div class="premium-benefits__editorial">
+      <figure class="premium-benefits__media premium-benefits__media--objects">
+        <img
+          src="{{ 'aurel-philosophy-objects.jpg' | asset_url }}"
+          alt="Objetos AUREL para ciudad, viaje y rutina diaria"
+          width="1448"
+          height="1086"
+          loading="lazy"
+        >
+      </figure>
+
+      <article class="premium-material-card">
+        <img
+          src="{{ 'aurel-material-closeup.jpg' | asset_url }}"
+          alt="Detalle de cierre, costura y textura de una pieza AUREL"
+          width="1122"
+          height="1402"
+          loading="lazy"
+        >
+        <div class="premium-material-card__content">
+          <p class="premium-eyebrow">Detalle de materiales</p>
+          <h3>Detalles que se sienten en el uso diario.</h3>
+          <p>Costuras limpias, texturas sobrias y acabados pensados para acompañar más de una temporada.</p>
+        </div>
+      </article>
     </div>
 
     <div class="premium-benefits__grid">
@@ -32,19 +59,19 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
-      "default": "Behind the experience"
+      "default": "Filosofía AUREL"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Operations that make shopping feel effortless."
+      "default": "Menos ruido. Más intención en cada pieza."
     },
     {
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "The store experience is supported by reliable commerce workflows, translated into clear buyer benefits."
+      "default": "Una selección sobria de esenciales para acompañar la rutina: formas limpias, colores fáciles de combinar y detalles pensados para usarse todos los días."
     }
   ],
   "blocks": [
@@ -56,13 +83,13 @@
           "type": "text",
           "id": "heading",
           "label": "Heading",
-          "default": "Real-time product availability"
+          "default": "Diseño sobrio"
         },
         {
           "type": "textarea",
           "id": "text",
           "label": "Text",
-          "default": "Customers can shop with clearer stock signals and fewer availability surprises."
+          "default": "Siluetas limpias que funcionan dentro y fuera de la rutina."
         }
       ]
     }
@@ -74,29 +101,29 @@
         {
           "type": "benefit",
           "settings": {
-            "heading": "Real-time product availability",
-            "text": "Customers can shop with clearer stock signals and fewer availability surprises."
+            "heading": "Diseño sobrio",
+            "text": "Siluetas limpias que funcionan dentro y fuera de la rutina."
           }
         },
         {
           "type": "benefit",
           "settings": {
-            "heading": "Reliable order processing",
-            "text": "A steadier order flow supports a smoother path after checkout."
+            "heading": "Uso diario",
+            "text": "Piezas cómodas para moverte entre trabajo, ciudad y descanso."
           }
         },
         {
           "type": "benefit",
           "settings": {
-            "heading": "Automated order updates",
-            "text": "Customers receive better signals as orders move from purchase to fulfillment."
+            "heading": "Selección consciente",
+            "text": "Menos piezas, mejor elegidas y fáciles de combinar."
           }
         },
         {
           "type": "benefit",
           "settings": {
-            "heading": "Fewer stock surprises",
-            "text": "Operational stability helps product, cart and fulfillment states stay aligned."
+            "heading": "Detalles funcionales",
+            "text": "Acabados simples, materiales agradables y estructura útil."
           }
         }
       ]

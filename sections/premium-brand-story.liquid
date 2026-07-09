@@ -1,4 +1,4 @@
-<section class="premium-home premium-story">
+<section id="rutina-aurel" class="premium-home premium-story">
   <div class="premium-story__inner">
     <div class="premium-story__media">
       {%- if section.settings.image != blank -%}
@@ -12,7 +12,14 @@
             alt: section.settings.image.alt
         }}
       {%- else -%}
-        {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+        <img
+          class="premium-story__asset"
+          src="{{ 'aurel-city-routine-basics.jpg' | asset_url }}"
+          alt="Sudadera, gorra, cartera y botella AUREL para rutina diaria"
+          width="1448"
+          height="1086"
+          loading="eager"
+        >
       {%- endif -%}
     </div>
 
@@ -55,37 +62,37 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
-      "default": "Quiet quality"
+      "default": "Ciudad y rutina"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "A calmer way to shop considered essentials."
+      "default": "Para días que se mueven contigo."
     },
     {
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Every section is built around clarity: generous imagery, concise product details and purchasing paths that feel steady from first view to checkout."
+      "default": "Piezas neutras, fáciles de combinar y pensadas para acompañar la rutina sin exceso."
     },
     {
       "type": "text",
       "id": "point_one",
       "label": "Point 1",
-      "default": "Product-first storytelling with space for materials, fit and use."
+      "default": "Colores neutros para combinar sin pensarlo demasiado."
     },
     {
       "type": "text",
       "id": "point_two",
       "label": "Point 2",
-      "default": "Clean navigation and product cards designed for quick comparison."
+      "default": "Formas limpias para oficina, calle y viaje."
     },
     {
       "type": "text",
       "id": "point_three",
       "label": "Point 3",
-      "default": "Operational reliability translated into a smoother buyer experience."
+      "default": "Piezas fáciles de usar, repetir y llevar."
     }
   ],
   "presets": [

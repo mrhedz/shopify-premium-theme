@@ -15,20 +15,32 @@
 {%- endstyle -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="contact contact--premium page-width page-width--narrow section-{{ section.id }}-padding">
-    <div class="contact__intro">
-      <p class="tech-eyebrow">Store support</p>
-      <p class="contact__lede">
-        Questions about products, availability or an order? Send a note and our team will help with the next step.
-      </p>
+  <div class="contact contact--premium page-width section-{{ section.id }}-padding">
+    <div class="contact__support">
+      <div class="contact__intro">
+        <p class="premium-eyebrow">Contacto</p>
+        <h1 class="contact__title">Estamos cerca.</h1>
+        <p class="contact__lede">
+          Escríbenos si tienes dudas sobre una pieza, una talla, disponibilidad o un pedido.
+        </p>
+      </div>
+
+      <div class="contact__support-grid" aria-label="Opciones de soporte">
+        <article>
+          <h2>Producto</h2>
+          <p>Te ayudamos con detalles, tallas y materiales.</p>
+        </article>
+        <article>
+          <h2>Pedido</h2>
+          <p>Consulta información sobre tu compra.</p>
+        </article>
+        <article>
+          <h2>Disponibilidad</h2>
+          <p>Pregunta por próximas entradas o reposiciones.</p>
+        </article>
+      </div>
     </div>
-    {%- if section.settings.heading != blank -%}
-      <h2 class="title title-wrapper--no-top-margin inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-        {{ section.settings.heading }}
-      </h2>
-    {%- else -%}
-      <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
-    {%- endif -%}
+    <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
     {%- liquid
       assign contact_form_class = 'isolate'
       if settings.animations_reveal_on_scroll
@@ -65,11 +77,11 @@
             autocomplete="name"
             type="text"
             id="ContactForm-name"
-            name="contact[{{ 'templates.contact.form.name' | t }}]"
+            name="contact[Nombre]"
             value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
-            placeholder="{{ 'templates.contact.form.name' | t }}"
+            placeholder="Nombre"
           >
-          <label class="field__label" for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
+          <label class="field__label" for="ContactForm-name">Nombre</label>
         </div>
         <div class="field field--with-error">
           <input
@@ -86,10 +98,10 @@
               aria-invalid="true"
               aria-describedby="ContactForm-email-error"
             {% endif %}
-            placeholder="{{ 'templates.contact.form.email' | t }}"
+            placeholder="Email"
           >
           <label class="field__label" for="ContactForm-email">
-            {{- 'templates.contact.form.email' | t }}
+            Email
             <span aria-hidden="true">*</span></label
           >
           {%- if form.errors contains 'email' -%}
@@ -112,30 +124,30 @@
           id="ContactForm-phone"
           class="field__input"
           autocomplete="tel"
-          name="contact[{{ 'templates.contact.form.phone' | t }}]"
+          name="contact[Teléfono]"
           pattern="[0-9\-]*"
           value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
-          placeholder="{{ 'templates.contact.form.phone' | t }}"
+          placeholder="Teléfono opcional"
         >
-        <label class="field__label" for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
+        <label class="field__label" for="ContactForm-phone">Teléfono opcional</label>
       </div>
       <div class="field">
         <textarea
           rows="10"
           id="ContactForm-body"
           class="text-area field__input"
-          name="contact[{{ 'templates.contact.form.comment' | t }}]"
-          placeholder="{{ 'templates.contact.form.comment' | t }}"
+          name="contact[Mensaje]"
+          placeholder="Mensaje"
         >
           {{- form.body -}}
         </textarea>
         <label class="form__label field__label" for="ContactForm-body">
-          {{- 'templates.contact.form.comment' | t -}}
+          Mensaje
         </label>
       </div>
       <div class="contact__button">
         <button type="submit" class="button">
-          {{ 'templates.contact.form.send' | t }}
+          Enviar mensaje
         </button>
       </div>
     {%- endform -%}

@@ -19,8 +19,9 @@
           assign collection_title = block.settings.heading | default: collection.title
           assign collection_text = block.settings.text | default: collection.description
           assign collection_link = collection.url | default: routes.all_products_collection_url
+          assign asset_image = block.settings.asset_image
         -%}
-        <div class="premium-collection-card" {{ block.shopify_attributes }}>
+        <div class="premium-collection-card premium-collection-card--{{ collection_title | handleize }}" {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
             {{
               block.settings.image
@@ -31,6 +32,15 @@
                 sizes: '(min-width: 990px) 33vw, 100vw',
                 alt: block.settings.image.alt
             }}
+          {%- elsif asset_image != blank -%}
+            <img
+              class="premium-collection-card__asset"
+              src="{{ asset_image | asset_url }}"
+              alt="{{ collection_title | escape }}"
+              width="1916"
+              height="821"
+              loading="lazy"
+            >
           {%- elsif collection.featured_image != blank -%}
             {{
               collection.featured_image
@@ -51,7 +61,7 @@
               <p>{{ collection_text | strip_html | truncatewords: 18 }}</p>
             {%- endif -%}
           </div>
-          <a href="{{ collection_link }}" aria-label="View {{ collection_title | default: 'collection' | escape }}"></a>
+          <a href="{{ collection_link }}" aria-label="Ver {{ collection_title | default: 'colección' | escape }}"></a>
         </div>
       {%- endfor -%}
     </div>
@@ -66,19 +76,19 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
-      "default": "Shop by mood"
+      "default": "Ediciones de uso"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Curated paths into the catalog."
+      "default": "Viaje ligero y rutina diaria."
     },
     {
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Editorial collection entries make browsing feel intentional, visual and easy to scan."
+      "default": "Dos formas de leer la primera edición: piezas para moverte con orden y básicos fáciles de usar todos los días."
     }
   ],
   "blocks": [
@@ -98,15 +108,21 @@
         },
         {
           "type": "text",
+          "id": "asset_image",
+          "label": "Theme asset fallback image",
+          "info": "Use an existing image filename from theme assets, for example aurel-travel-editorial.jpg."
+        },
+        {
+          "type": "text",
           "id": "heading",
           "label": "Heading",
-          "default": "New arrivals"
+          "default": "Viaje ligero"
         },
         {
           "type": "textarea",
           "id": "text",
           "label": "Text",
-          "default": "Fresh essentials selected for the season."
+          "default": "Piezas fáciles de llevar para moverte con orden y ligereza."
         }
       ]
     }
@@ -118,22 +134,17 @@
         {
           "type": "collection",
           "settings": {
-            "heading": "New arrivals",
-            "text": "Fresh essentials selected for the season."
+            "asset_image": "aurel-travel-editorial.jpg",
+            "heading": "Viaje ligero",
+            "text": "Piezas fáciles de llevar para moverte con orden y ligereza."
           }
         },
         {
           "type": "collection",
           "settings": {
-            "heading": "Best sellers",
-            "text": "The pieces customers return to most."
-          }
-        },
-        {
-          "type": "collection",
-          "settings": {
-            "heading": "Everyday edit",
-            "text": "Simple, versatile products made for repeat wear."
+            "asset_image": "aurel-routine-editorial.jpg",
+            "heading": "Rutina diaria",
+            "text": "Neutros cómodos, accesorios sobrios y materiales pensados para uso diario."
           }
         }
       ]

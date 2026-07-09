@@ -3,42 +3,79 @@
     "premium_hero": {
       "type": "premium-hero",
       "settings": {
-        "eyebrow": "Premium essentials",
-        "heading": "Everyday pieces, refined.",
-        "subheading": "Clean design, accurate availability and a smoother shopping experience from product discovery to order updates.",
-        "primary_label": "Contact us",
-        "primary_link": "/pages/contact",
-        "secondary_label": "",
-        "secondary_link": "",
-        "badge_title": "Ready when you are",
-        "badge_text": "Live availability and reliable order updates help every purchase feel effortless."
+        "eyebrow": "Esenciales diarios",
+        "heading": "Piezas sobrias para moverte ligero.",
+        "subheading": "Una selección de prendas y accesorios pensados para ciudad, viaje y rutina diaria.",
+        "primary_label": "Ver catálogo",
+        "primary_link": "/collections/all",
+        "secondary_label": "Conocer AUREL",
+        "secondary_link": "#filosofia-aurel",
+        "badge_title": "Primera edición",
+        "badge_text": "Líneas limpias · uso diario",
+        "meta_one_title": "Ciudad",
+        "meta_one_text": "Capas ligeras",
+        "meta_two_title": "Viaje",
+        "meta_two_text": "Piezas fáciles",
+        "meta_three_title": "Rutina",
+        "meta_three_text": "Neutros combinables"
       }
     },
     "featured_products": {
       "type": "premium-featured-products",
       "settings": {
-        "eyebrow": "Catalog refresh",
-        "heading": "Curated products coming soon.",
-        "text": "The demo catalog has been paused while the storefront is prepared for a refined premium assortment.",
+        "collection": "all",
+        "eyebrow": "Primera edición",
+        "heading": "Esenciales para ciudad, viaje y rutina.",
+        "text": "Piezas sobrias, funcionales y fáciles de llevar todos los días.",
         "products_to_show": 4,
         "image_ratio": "portrait",
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
-        "quick_add": "none",
-        "show_view_all": false,
-        "view_all_label": "View all products"
+        "quick_add": "standard",
+        "show_view_all": true,
+        "view_all_label": "Ver catálogo"
       }
     },
     "brand_story": {
       "type": "premium-brand-story",
       "settings": {
-        "eyebrow": "Quiet quality",
-        "heading": "A calmer way to shop considered essentials.",
-        "text": "Every section is built around clarity: generous imagery, concise product details and purchasing paths that feel steady from first view to checkout.",
-        "point_one": "Product-first storytelling with space for materials, fit and use.",
-        "point_two": "Clean navigation and product cards designed for quick comparison.",
-        "point_three": "Operational reliability translated into a smoother buyer experience."
+        "eyebrow": "Ciudad y rutina",
+        "heading": "Para días que se mueven contigo.",
+        "text": "Piezas neutras, fáciles de combinar y pensadas para acompañar la rutina sin exceso.",
+        "point_one": "Colores neutros para combinar sin pensarlo demasiado.",
+        "point_two": "Formas limpias para oficina, calle y viaje.",
+        "point_three": "Piezas fáciles de usar, repetir y llevar."
+      }
+    },
+    "collection_entry": {
+      "type": "premium-collection-entry",
+      "blocks": {
+        "travel_ligero": {
+          "type": "collection",
+          "settings": {
+            "asset_image": "aurel-travel-editorial.jpg",
+            "heading": "Viaje ligero",
+            "text": "Orden visual, piezas compactas y accesorios sobrios para moverte con facilidad."
+          }
+        },
+        "routine_diaria": {
+          "type": "collection",
+          "settings": {
+            "asset_image": "aurel-routine-editorial.jpg",
+            "heading": "Rutina diaria",
+            "text": "Neutros cómodos y detalles simples para repetirse todos los días."
+          }
+        }
+      },
+      "block_order": [
+        "travel_ligero",
+        "routine_diaria"
+      ],
+      "settings": {
+        "eyebrow": "Ediciones de uso",
+        "heading": "Viaje ligero y rutina diaria.",
+        "text": "Dos formas de leer la primera edición: piezas para moverte con orden y básicos fáciles de usar todos los días."
       }
     },
     "trust_strip": {
@@ -47,29 +84,29 @@
         "trust_secure": {
           "type": "benefit",
           "settings": {
-            "heading": "Secure checkout",
-            "text": "Protected payment experience"
+            "heading": "Envío cuidado",
+            "text": "Preparado con atención en cada pedido."
           }
         },
         "trust_stock": {
           "type": "benefit",
           "settings": {
-            "heading": "Accurate stock",
-            "text": "Clear availability before purchase"
+            "heading": "Cambios sencillos",
+            "text": "Opciones claras para compras elegibles."
           }
         },
         "trust_updates": {
           "type": "benefit",
           "settings": {
-            "heading": "Fast updates",
-            "text": "Timely order progress signals"
+            "heading": "Pagos seguros",
+            "text": "Métodos protegidos y confiables."
           }
         },
         "trust_fulfillment": {
           "type": "benefit",
           "settings": {
-            "heading": "Reliable fulfillment",
-            "text": "A steadier path from cart to delivery"
+            "heading": "Selección curada",
+            "text": "Piezas pensadas para durar más de una temporada."
           }
         }
       },
@@ -86,35 +123,40 @@
         "benefit_availability": {
           "type": "benefit",
           "settings": {
-            "heading": "Real-time product availability",
-            "text": "Customers can shop with clearer stock signals and fewer availability surprises."
+            "heading": "Diseño sobrio",
+            "text": "Siluetas limpias que funcionan dentro y fuera de la rutina."
           }
         },
-        "benefit_processing": {
+        "benefit_confidence": {
           "type": "benefit",
           "settings": {
-            "heading": "Reliable order processing",
-            "text": "A steadier order flow supports a smoother path after checkout."
+            "heading": "Uso diario",
+            "text": "Piezas cómodas para moverte entre trabajo, ciudad y descanso."
           }
         },
         "benefit_updates": {
           "type": "benefit",
           "settings": {
-            "heading": "Automated order updates",
-            "text": "Customers receive better signals as orders move from purchase to fulfillment."
+            "heading": "Selección consciente",
+            "text": "Menos piezas, mejor elegidas y fáciles de combinar."
           }
         },
         "benefit_stock": {
           "type": "benefit",
           "settings": {
-            "heading": "Fewer stock surprises",
-            "text": "Operational stability helps product, cart and fulfillment states stay aligned."
+            "heading": "Detalles funcionales",
+            "text": "Acabados simples, materiales agradables y estructura útil."
           }
         }
       },
+      "settings": {
+        "eyebrow": "Filosofía AUREL",
+        "heading": "Menos ruido. Más intención en cada pieza.",
+        "text": "Una selección sobria de esenciales para acompañar la rutina: formas limpias, colores fáciles de combinar y detalles pensados para usarse todos los días."
+      },
       "block_order": [
         "benefit_availability",
-        "benefit_processing",
+        "benefit_confidence",
         "benefit_updates",
         "benefit_stock"
       ]
@@ -124,6 +166,7 @@
     "premium_hero",
     "featured_products",
     "brand_story",
+    "collection_entry",
     "trust_strip",
     "commerce_benefits"
   ]

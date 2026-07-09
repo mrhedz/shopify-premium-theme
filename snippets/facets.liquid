@@ -406,7 +406,7 @@
                           selected="selected"
                         {% endif %}
                       >
-                        {{ option.name | escape }}
+                        {% render 'sort-option-label', option: option %}
                       </option>
                     {%- endfor -%}
                   </select>
@@ -417,7 +417,7 @@
               </div>
             </div>
           {%- endif -%}
-          <div class="product-count light" role="status">
+          <div class="product-count light{% if results.products_count == 0 %} product-count--empty{% endif %}" role="status">
             <h2 class="product-count__text text-body">
               <span id="ProductCountDesktop">
                 {%- if results.results_count -%}
@@ -507,6 +507,9 @@
               id="FacetsWrapperMobile"
               class="mobile-facets__main has-submenu gradient"
             >
+              {%- if enable_filtering and results.filters == empty -%}
+                <p class="mobile-facets__empty">Sin filtros disponibles por ahora.</p>
+              {%- endif -%}
               {%- if enable_filtering -%}
                 {%- for filter in results.filters -%}
                   {% liquid
@@ -739,7 +742,7 @@
                                 selected="selected"
                               {% endif %}
                             >
-                              {{ option.name | escape }}
+                              {% render 'sort-option-label', option: option %}
                             </option>
                           {%- endfor -%}
                         </select>
@@ -846,7 +849,7 @@
                       selected="selected"
                     {% endif %}
                   >
-                    {{ option.name | escape }}
+                    {% render 'sort-option-label', option: option %}
                   </option>
                 {%- endfor -%}
               </select>
@@ -869,7 +872,7 @@
     </facet-filters-form>
   {%- endif -%}
   <div
-    class="product-count light{% if filter_type == 'vertical' or filter_type == 'horizontal' %} medium-hide large-up-hide{% endif %}"
+    class="product-count light{% if results.products_count == 0 %} product-count--empty{% endif %}{% if filter_type == 'vertical' or filter_type == 'horizontal' %} medium-hide large-up-hide{% endif %}"
     role="status"
   >
     <h2 class="product-count__text text-body">

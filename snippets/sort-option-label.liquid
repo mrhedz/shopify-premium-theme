@@ -1,0 +1,25 @@
+{%- liquid
+  assign sort_label = option.name
+
+  case option.value
+    when 'title-ascending'
+      assign sort_label = 'Alfabético, A-Z'
+    when 'title-descending'
+      assign sort_label = 'Alfabético, Z-A'
+    when 'price-ascending'
+      assign sort_label = 'Precio: menor a mayor'
+    when 'price-descending'
+      assign sort_label = 'Precio: mayor a menor'
+    when 'created-descending'
+      assign sort_label = 'Más recientes'
+    when 'created-ascending'
+      assign sort_label = 'Más antiguos'
+    when 'best-selling'
+      assign sort_label = 'Más vendidos'
+    when 'manual'
+      assign sort_label = 'Destacados'
+    when 'relevance'
+      assign sort_label = 'Relevancia'
+  endcase
+-%}
+{{- sort_label | escape -}}

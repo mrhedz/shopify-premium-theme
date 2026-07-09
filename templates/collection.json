@@ -3,7 +3,9 @@
     "banner": {
       "type": "main-collection-banner",
       "settings": {
-        "show_collection_description": true,
+        "heading_override": "Catálogo",
+        "subtitle": "Esenciales sobrios para ciudad, viaje y rutina diaria.",
+        "show_collection_description": false,
         "show_collection_image": false,
         "color_scheme": "scheme-1"
       }
@@ -11,20 +13,20 @@
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
-        "catalog_reset_mode": true,
+        "catalog_reset_mode": false,
         "products_per_page": 12,
-        "columns_desktop": 3,
+        "columns_desktop": 4,
         "image_ratio": "portrait",
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
-        "quick_add": "none",
-        "enable_filtering": false,
-        "enable_sorting": false,
+        "quick_add": "standard",
+        "enable_filtering": true,
+        "enable_sorting": true,
         "filter_type": "drawer",
         "columns_mobile": "2",
-        "padding_top": 56,
-        "padding_bottom": 72
+        "padding_top": 8,
+        "padding_bottom": 56
       }
     }
   },

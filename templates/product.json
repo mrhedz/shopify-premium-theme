@@ -53,7 +53,7 @@
         "collapsible-row-0": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Materials",
+            "heading": "Materiales",
             "icon": "leather",
             "content": "",
             "page": ""
@@ -62,7 +62,7 @@
         "collapsible-row-1": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Shipping & Returns",
+            "heading": "Envíos y devoluciones",
             "icon": "truck",
             "content": "",
             "page": ""
@@ -71,7 +71,7 @@
         "collapsible-row-2": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Dimensions",
+            "heading": "Medidas",
             "icon": "ruler",
             "content": "",
             "page": ""
@@ -80,7 +80,7 @@
         "collapsible-row-3": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Care Instructions",
+            "heading": "Cuidados",
             "icon": "heart",
             "content": "",
             "page": ""
@@ -89,7 +89,7 @@
         "share": {
           "type": "share",
           "settings": {
-            "share_label": "Share"
+            "share_label": "Compartir"
           }
         }
       },

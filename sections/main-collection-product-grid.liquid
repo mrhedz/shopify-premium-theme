@@ -40,11 +40,15 @@
   {%- if section.settings.catalog_reset_mode -%}
     <div class="collection collection--empty page-width catalog-reset" id="product-grid" data-id="{{ section.id }}">
       <div class="catalog-reset__content">
-        <p class="premium-eyebrow">Catalog refresh</p>
-        <h2 class="title title--primary">Curated products coming soon.</h2>
+        <p class="premium-eyebrow">AUREL</p>
+        <h2 class="title title--primary">Selección curada.</h2>
         <p class="premium-copy">
-          The demo catalog is being cleared before the next premium assortment is published.
+          Esenciales sobrios para ciudad, viaje y rutina diaria.
         </p>
+        <div class="premium-empty-state__actions">
+          <a href="{{ routes.root_url }}" class="premium-button premium-button--secondary">Volver al inicio</a>
+          <a href="/pages/contact" class="premium-link">Contactar</a>
+        </div>
       </div>
     </div>
   {%- else -%}
@@ -73,7 +77,7 @@
                         selected="selected"
                       {% endif %}
                     >
-                      {{ option.name | escape }}
+                      {% render 'sort-option-label', option: option %}
                     </option>
                   {%- endfor -%}
                 </select>
@@ -84,7 +88,7 @@
             </div>
           </div>
 
-          <div class="product-count-vertical light" role="status">
+          <div class="product-count-vertical light{% if collection.products_count == 0 %} product-count--empty{% endif %}" role="status">
             <h2 class="product-count__text text-body">
               <span id="ProductCountDesktop">
                 {%- if collection.results_count -%}
@@ -138,48 +142,15 @@
         {%- if collection.products.size == 0 -%}
           <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
             <div class="loading-overlay gradient"></div>
-            <div class="title-wrapper center catalog-empty__header">
-              <h2 class="title title--primary">
-                {{ 'sections.collection_template.empty' | t -}}
-                <br>
-                {{
-                  'sections.collection_template.use_fewer_filters_html'
-                  | t: link: collection.url, class: 'underlined-link link'
-                }}
-              </h2>
-            </div>
-            <div class="featured-collection featured-collection--premium catalog-empty__fallback">
-              <div class="collection featured-collection__inner">
-                <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width">
-                  <h2 class="title inline-richtext h1">Featured Products</h2>
-                  <div class="collection__description body rte">
-                    <p>Preview cards for the premium storefront while the live collection is being configured.</p>
-                  </div>
-                </div>
-                <ul
-                  class="
-                    grid product-grid contains-card contains-card--product contains-card--standard catalog-empty__grid
-                    grid--4-col-desktop grid--2-col-tablet-down
-                  "
-                  role="list"
-                >
-                  {%- for i in (1..4) -%}
-                    <li class="grid__item">
-                      {% liquid
-                        assign placeholder_name = 'product-apparel-' | append: forloop.index
-                      %}
-                      {% render 'card-product',
-                        media_aspect_ratio: section.settings.image_ratio,
-                        show_secondary_image: false,
-                        show_vendor: false,
-                        show_rating: false,
-                        lazy_load: false,
-                        section_id: section.id,
-                        placeholder_image: placeholder_name
-                      %}
-                    </li>
-                  {%- endfor -%}
-                </ul>
+            <div class="catalog-reset__content">
+              <p class="premium-eyebrow">AUREL</p>
+              <h2 class="title title--primary">Selección curada.</h2>
+              <p class="premium-copy">
+                Esenciales sobrios para ciudad, viaje y rutina diaria.
+              </p>
+              <div class="premium-empty-state__actions">
+                <a href="{{ routes.root_url }}" class="premium-button premium-button--secondary">Volver al inicio</a>
+                <a href="/pages/contact" class="premium-link">Contactar</a>
               </div>
             </div>
           </div>
@@ -249,8 +220,8 @@
     {
       "type": "checkbox",
       "id": "catalog_reset_mode",
-      "label": "Temporarily hide catalog products",
-      "info": "Use while replacing demo products. Shows a neutral catalog message instead of product cards.",
+      "label": "Ocultar temporalmente productos del catálogo",
+      "info": "Modo de espera opcional. Déjalo apagado para mostrar productos publicados automáticamente.",
       "default": false
     },
     {

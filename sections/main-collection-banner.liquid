@@ -1,6 +1,13 @@
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
 
+{%- liquid
+  assign collection_heading = collection.title
+  if collection.handle == 'all' or collection.title == 'Products'
+    assign collection_heading = section.settings.heading_override | default: 'Catálogo'
+  endif
+-%}
+
 {%- style -%}
   @media screen and (max-width: 749px) {
     .collection-hero--with-image .collection-hero__inner {
@@ -14,8 +21,12 @@
     <div class="collection-hero__text-wrapper">
       <h1 class="collection-hero__title">
         <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
-        {{- collection.title | escape -}}
+        {{- collection_heading | escape -}}
       </h1>
+
+      {%- if section.settings.subtitle != blank -%}
+        <p class="collection-hero__subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
 
       {%- if section.settings.show_collection_description -%}
         <div class="collection-hero__description rte">{{ collection.description }}</div>
@@ -53,6 +64,18 @@
     {
       "type": "paragraph",
       "content": "t:sections.main-collection-banner.settings.paragraph.content"
+    },
+    {
+      "type": "text",
+      "id": "heading_override",
+      "label": "Título alternativo para catálogo",
+      "default": "Catálogo"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Esenciales sobrios para ciudad, viaje y rutina diaria."
     },
     {
       "type": "checkbox",
