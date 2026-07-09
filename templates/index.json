@@ -8,8 +8,8 @@
         "subheading": "Una selección de prendas y accesorios pensados para ciudad, viaje y rutina diaria.",
         "primary_label": "Ver catálogo",
         "primary_link": "/collections/all",
-        "secondary_label": "Conocer AUREL",
-        "secondary_link": "#filosofia-aurel",
+        "secondary_label": "View Watches",
+        "secondary_link": "/collections/watches",
         "badge_title": "Primera edición",
         "badge_text": "Líneas limpias · uso diario",
         "meta_one_title": "Ciudad",
@@ -54,17 +54,17 @@
         "travel_ligero": {
           "type": "collection",
           "settings": {
-            "asset_image": "aurel-travel-editorial.jpg",
-            "heading": "Viaje ligero",
-            "text": "Orden visual, piezas compactas y accesorios sobrios para moverte con facilidad."
+            "asset_image": "onyx-assets/editorial/editorial-watch-wrist.png",
+            "heading": "Watches",
+            "text": "Precision pieces built in graphite, chrome and shadow."
           }
         },
         "routine_diaria": {
           "type": "collection",
           "settings": {
-            "asset_image": "aurel-routine-editorial.jpg",
-            "heading": "Rutina diaria",
-            "text": "Neutros cómodos y detalles simples para repetirse todos los días."
+            "asset_image": "onyx-assets/editorial/editorial-ring-bracelet-01.png",
+            "heading": "Jewelry",
+            "text": "Sculptural rings, chains and bracelets with a darker edge."
           }
         }
       },
@@ -150,7 +150,7 @@
         }
       },
       "settings": {
-        "eyebrow": "Filosofía AUREL",
+        "eyebrow": "Onyx & Co.",
         "heading": "Menos ruido. Más intención en cada pieza.",
         "text": "Una selección sobria de esenciales para acompañar la rutina: formas limpias, colores fáciles de combinar y detalles pensados para usarse todos los días."
       },

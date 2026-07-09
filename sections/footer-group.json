@@ -8,8 +8,8 @@
         "footer-0": {
           "type": "text",
           "settings": {
-            "heading": "AUREL",
-            "subtext": "<p>Esenciales sobrios para ciudad, viaje y rutina diaria.<\/p>"
+            "heading": "Onyx & Co.",
+            "subtext": "<p>Modern jewelry and watches shaped for presence.<\/p>"
           }
         }
       },
@@ -19,7 +19,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "newsletter_enable": true,
-        "newsletter_heading": "Recibe novedades de la próxima edición.",
+        "newsletter_heading": "Private drops, black chrome objects and collection notes.",
         "show_social": true,
         "enable_country_selector": false,
         "enable_language_selector": false,

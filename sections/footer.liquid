@@ -347,15 +347,17 @@
 
   <div class="footer-premium__top page-width">
     <div class="footer-premium__brand">
-      <a href="{{ routes.root_url }}" class="footer-premium__logo link link--text">AUREL</a>
-      <p>Esenciales sobrios para ciudad, viaje y rutina diaria.</p>
+      <a href="{{ routes.root_url }}" class="footer-premium__logo link link--text">Onyx & Co.</a>
+      <p>Modern jewelry and watches shaped for presence.</p>
     </div>
 
     <nav class="footer-premium__nav" aria-label="Comprar">
       <h2>Comprar</h2>
       <ul class="list-unstyled">
-        <li><a href="{{ routes.all_products_collection_url }}">Catálogo</a></li>
-        <li><a href="/pages/contact">Contacto</a></li>
+        <li><a href="/collections/watches">Watches</a></li>
+        <li><a href="/collections/jewelry">Jewelry</a></li>
+        <li><a href="/collections/statement-pieces">Statement Pieces</a></li>
+        <li><a href="/collections/new-arrivals">New Arrivals</a></li>
       </ul>
     </nav>
 
@@ -371,7 +373,7 @@
     {%- if section.settings.newsletter_enable -%}
       <div class="footer-premium__newsletter">
         <h2>Newsletter</h2>
-        <p>{{ section.settings.newsletter_heading | default: 'Recibe novedades de la próxima edición.' }}</p>
+        <p>{{ section.settings.newsletter_heading | default: 'Private drops, black chrome objects and collection notes.' }}</p>
         {%- form 'customer', id: 'ContactFooter', class: 'footer__newsletter newsletter-form' -%}
           <input type="hidden" name="contact[tags]" value="newsletter">
           <div class="newsletter-form__field-wrapper">
@@ -431,7 +433,7 @@
 
   <div class="footer-premium__bottom page-width">
     <div class="footer-premium__legal">
-      <small>&copy; 2026 AUREL</small>
+      <small>&copy; 2026 Onyx & Co.</small>
 
       {%- if privacy_policy_url != blank -%}
         <ul class="footer-premium__policies list-unstyled">
