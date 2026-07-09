@@ -142,7 +142,7 @@ summary:focus-visible {
 .header__heading-link .h2 {
   color: var(--onyx-chrome) !important;
   font-family: "Space Grotesk", Inter, sans-serif;
-  font-size: clamp(1.65rem, 1.3rem + 0.4vw, 2.2rem);
+  font-size: 2rem;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -184,7 +184,7 @@ summary:focus-visible {
 
 .menu-drawer__menu-item {
   font-family: "Space Grotesk", Inter, sans-serif;
-  font-size: clamp(2.2rem, 8vw, 4.2rem);
+  font-size: 3.6rem;
   line-height: 1;
   text-transform: none;
 }
@@ -227,7 +227,7 @@ summary:focus-visible {
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(5, 5, 5, 0.72), rgba(5, 5, 5, 0.96)),
-    url("onyx-assets/backgrounds/bg-brand-footer.png") center/cover no-repeat !important;
+    #050505 !important;
   border-top: 1px solid var(--onyx-line) !important;
   color: var(--onyx-chrome) !important;
 }
@@ -240,6 +240,26 @@ summary:focus-visible {
   background: radial-gradient(circle at 80% 0%, rgba(143, 183, 255, 0.2), transparent 34rem);
 }
 
+.onyx-footer-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.onyx-footer-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.52;
+}
+
+.onyx-footer-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.76), rgba(5, 5, 5, 0.97));
+}
+
 .footer-premium__top,
 .footer-premium__bottom {
   position: relative;
@@ -250,7 +270,7 @@ summary:focus-visible {
 .footer-premium__logo.link {
   color: var(--onyx-chrome) !important;
   font-family: "Space Grotesk", Inter, sans-serif;
-  font-size: clamp(2.8rem, 5vw, 6rem) !important;
+  font-size: 5.2rem !important;
   letter-spacing: 0 !important;
   text-transform: none;
 }
@@ -291,7 +311,7 @@ summary:focus-visible {
 .onyx-copy {
   margin: 0;
   color: rgba(215, 220, 226, 0.72);
-  font-size: clamp(1.5rem, 1.25rem + 0.35vw, 1.9rem);
+  font-size: 1.72rem;
   line-height: 1.65;
 }
 
@@ -353,7 +373,7 @@ summary:focus-visible {
   justify-items: start;
   max-width: 62rem;
   margin: 0 auto;
-  padding: clamp(4rem, 7vw, 8rem);
+  padding: 6rem;
   border: 1px solid var(--onyx-line);
   border-radius: var(--onyx-radius);
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
@@ -373,12 +393,28 @@ summary:focus-visible {
     font-size: 1.65rem;
   }
 
+  .footer-premium__logo.link {
+    font-size: 3.6rem !important;
+  }
+
   .footer-premium__top {
     grid-template-columns: 1fr !important;
   }
 
   .footer-premium__bottom {
     grid-template-columns: 1fr !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onyx-manifesto div {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
   }
 }
 

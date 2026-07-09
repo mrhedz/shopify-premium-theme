@@ -324,6 +324,10 @@
 {%- endstyle -%}
 
 <footer class="footer footer-premium color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="onyx-footer-bg" aria-hidden="true">
+    <img src="{{ 'onyx-assets/backgrounds/bg-brand-footer.png' | asset_url }}" alt="" width="1800" height="1000" loading="lazy">
+  </div>
+
   {%- liquid
     assign privacy_policy_url = blank
     assign privacy_policy_title = blank
@@ -354,10 +358,10 @@
     <nav class="footer-premium__nav" aria-label="Comprar">
       <h2>Comprar</h2>
       <ul class="list-unstyled">
-        <li><a href="/collections/watches">Watches</a></li>
-        <li><a href="/collections/jewelry">Jewelry</a></li>
-        <li><a href="/collections/statement-pieces">Statement Pieces</a></li>
-        <li><a href="/collections/new-arrivals">New Arrivals</a></li>
+        <li><a href="{{ routes.collections_url }}/watches">Watches</a></li>
+        <li><a href="{{ routes.collections_url }}/jewelry">Jewelry</a></li>
+        <li><a href="{{ routes.collections_url }}/statement-pieces">Statement Pieces</a></li>
+        <li><a href="{{ routes.collections_url }}/new-arrivals">New Arrivals</a></li>
       </ul>
     </nav>
 
