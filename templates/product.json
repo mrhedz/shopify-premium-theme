@@ -53,43 +53,43 @@
         "collapsible-row-0": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Materiales",
+            "heading": "Materials",
             "icon": "leather",
-            "content": "",
+            "content": "<p>Graphite steel, polished chrome, black onyx and smoke glass are selected for contrast, weight and reflection.<\/p>",
             "page": ""
           }
         },
         "collapsible-row-1": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Envíos y devoluciones",
+            "heading": "Shipping and returns",
             "icon": "truck",
-            "content": "",
+            "content": "<p>Secure checkout. Objects ship in protective Onyx packaging with clear order updates.<\/p>",
             "page": ""
           }
         },
         "collapsible-row-2": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Medidas",
+            "heading": "Fit and scale",
             "icon": "ruler",
-            "content": "",
+            "content": "<p>Designed as modern statement pieces with compact silhouettes and clear everyday presence.<\/p>",
             "page": ""
           }
         },
         "collapsible-row-3": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Cuidados",
+            "heading": "Care",
             "icon": "heart",
-            "content": "",
+            "content": "<p>Wipe with a soft dry cloth and store away from abrasion to protect the high contrast finish.<\/p>",
             "page": ""
           }
         },
         "share": {
           "type": "share",
           "settings": {
-            "share_label": "Compartir"
+            "share_label": "Share"
           }
         }
       },

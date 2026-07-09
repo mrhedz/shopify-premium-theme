@@ -677,6 +677,38 @@
                 {% render 'icon-with-text', block: block %}
             {%- endcase -%}
           {%- endfor -%}
+          <div class="onyx-product-specs" aria-label="Onyx product details">
+            <p>Designed as a modern object of presence, this piece combines dark material depth, sharp reflection and a sculptural silhouette made for everyday impact.</p>
+            <dl>
+              <div>
+                <dt>Material</dt>
+                <dd>
+                  {%- if product.type contains 'Ring' -%}
+                    black onyx / polished chrome
+                  {%- elsif product.type contains 'Necklace' -%}
+                    graphite chain / smoke finish
+                  {%- elsif product.type contains 'Bracelet' -%}
+                    stainless steel / graphite links
+                  {%- else -%}
+                    graphite steel / smoke glass
+                  {%- endif -%}
+                </dd>
+              </div>
+              <div>
+                <dt>Finish</dt>
+                <dd>high contrast polish</dd>
+              </div>
+              <div>
+                <dt>Style</dt>
+                <dd>modern statement</dd>
+              </div>
+            </dl>
+            <div class="onyx-product-trust">
+              <span>Secure checkout</span>
+              <span>Protective Onyx packaging</span>
+              <span>Easy returns</span>
+            </div>
+          </div>
           <a href="{{ product.url }}" class="link product__view-details animate-arrow">
             {{ 'products.product.view_full_details' | t }}
             {{- 'icon-arrow.svg' | inline_asset_content -}}

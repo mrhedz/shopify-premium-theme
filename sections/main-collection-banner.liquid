@@ -3,8 +3,47 @@
 
 {%- liquid
   assign collection_heading = collection.title
+  assign collection_subtitle = section.settings.subtitle
+  assign collection_bg = 'onyx-assets/backgrounds/bg-banner-abstract.png'
+  assign collection_label = 'Onyx & Co.'
   if collection.handle == 'all' or collection.title == 'Products'
-    assign collection_heading = section.settings.heading_override | default: 'Catálogo'
+    assign collection_heading = section.settings.heading_override | default: 'All Objects'
+    assign collection_subtitle = 'Watches and jewelry arranged in graphite, chrome and shadow.'
+  elsif collection.handle == 'watches'
+    assign collection_heading = 'Watches'
+    assign collection_subtitle = 'Precision pieces built in graphite, chrome and shadow.'
+    assign collection_bg = 'onyx-assets/backgrounds/bg-watches-collection.png'
+    assign collection_label = 'Precision under shadow'
+  elsif collection.handle == 'jewelry'
+    assign collection_heading = 'Jewelry'
+    assign collection_subtitle = 'Sculptural rings, chains and bracelets with a darker edge.'
+    assign collection_bg = 'onyx-assets/backgrounds/bg-jewelry-collection.png'
+    assign collection_label = 'Sculptural pieces'
+  elsif collection.handle == 'rings'
+    assign collection_heading = 'Rings'
+    assign collection_subtitle = 'Polished profiles, black onyx and chrome reflection.'
+    assign collection_bg = 'onyx-assets/backgrounds/bg-jewelry-collection.png'
+    assign collection_label = 'Dense reflection'
+  elsif collection.handle == 'necklaces'
+    assign collection_heading = 'Necklaces'
+    assign collection_subtitle = 'Dark graphite chains and pendants with architectural restraint.'
+    assign collection_bg = 'onyx-assets/backgrounds/bg-banner-abstract.png'
+    assign collection_label = 'Dark lines'
+  elsif collection.handle == 'bracelets'
+    assign collection_heading = 'Bracelets'
+    assign collection_subtitle = 'Cuffs and links shaped for a modern black uniform.'
+    assign collection_bg = 'onyx-assets/backgrounds/bg-featured-pedestal.png'
+    assign collection_label = 'Chrome tension'
+  elsif collection.handle == 'statement-pieces'
+    assign collection_heading = 'Statement Pieces'
+    assign collection_subtitle = 'Objects with weight, contrast and immediate presence.'
+    assign collection_bg = 'onyx-assets/backgrounds/bg-campaign-editorial.png'
+    assign collection_label = 'Presence over ornament'
+  elsif collection.handle == 'new-arrivals'
+    assign collection_heading = 'New Arrivals'
+    assign collection_subtitle = 'Fresh objects staged for the next black chrome ritual.'
+    assign collection_bg = 'onyx-assets/backgrounds/bg-hero-main.png'
+    assign collection_label = 'New objects'
   endif
 -%}
 
@@ -16,16 +55,20 @@
   }
 {%- endstyle -%}
 
-<div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
+<div class="collection-hero onyx-collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
+  <div class="onyx-collection-hero__bg">
+    <img src="{{ collection_bg | asset_url }}" alt="" width="1800" height="1000" loading="eager">
+  </div>
   <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
     <div class="collection-hero__text-wrapper">
+      <p class="onyx-eyebrow">{{ collection_label }}</p>
       <h1 class="collection-hero__title">
         <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
         {{- collection_heading | escape -}}
       </h1>
 
-      {%- if section.settings.subtitle != blank -%}
-        <p class="collection-hero__subtitle">{{ section.settings.subtitle }}</p>
+      {%- if collection_subtitle != blank -%}
+        <p class="collection-hero__subtitle">{{ collection_subtitle }}</p>
       {%- endif -%}
 
       {%- if section.settings.show_collection_description -%}
@@ -69,13 +112,13 @@
       "type": "text",
       "id": "heading_override",
       "label": "Título alternativo para catálogo",
-      "default": "Catálogo"
+      "default": "All Objects"
     },
     {
       "type": "textarea",
       "id": "subtitle",
       "label": "Subtítulo",
-      "default": "Esenciales sobrios para ciudad, viaje y rutina diaria."
+      "default": "Watches and jewelry arranged in graphite, chrome and shadow."
     },
     {
       "type": "checkbox",

@@ -3,8 +3,8 @@
     "banner": {
       "type": "main-collection-banner",
       "settings": {
-        "heading_override": "Catálogo",
-        "subtitle": "Esenciales sobrios para ciudad, viaje y rutina diaria.",
+        "heading_override": "All Objects",
+        "subtitle": "Watches and jewelry arranged in graphite, chrome and shadow.",
         "show_collection_description": false,
         "show_collection_image": false,
         "color_scheme": "scheme-1"
@@ -15,7 +15,7 @@
       "settings": {
         "catalog_reset_mode": false,
         "products_per_page": 12,
-        "columns_desktop": 4,
+        "columns_desktop": 3,
         "image_ratio": "portrait",
         "show_secondary_image": true,
         "show_vendor": false,
